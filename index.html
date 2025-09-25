@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post-Acquisition HR Integration Proposal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .nav-link {
+            transition: color 0.3s ease;
+        }
+        .nav-link:hover {
+            color: #3b82f6;
+        }
+        .tab-button {
+            transition: color 0.3s ease, border-bottom-color 0.3s ease;
+        }
+        .tab-active {
+            border-bottom-color: #3b82f6;
+            color: #3b82f6;
+        }
+        .flip-card {
+            perspective: 1000px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .flip-card-front {
+            background-color: #fff;
+            color: #334155;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+        }
+        .flip-card-back {
+            background-color: #fff;
+            color: #334155;
+            transform: rotateY(180deg);
+            padding: 1.5rem;
+            text-align: left;
+        }
+        .flip-card-back ul {
+            list-style-type: disc;
+            padding-left: 1.25rem;
+            color: #4b5563;
+        }
+        .modal-overlay {
+            transition: opacity 0.3s ease-in-out;
+        }
+        .timeline-table th, .timeline-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .timeline-table th {
+            background-color: #f9fafb;
+            font-weight: 600;
+        }
+        .timeline-container {
+            position: relative;
+            padding: 0 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .timeline-container::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background-color: #e5e7eb;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+        }
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+        }
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            right: -17px;
+            background-color: #cbd5e1;
+            border: 4px solid #fff;
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+        .left {
+            left: 0;
+        }
+        .right {
+            left: 50%;
+        }
+        .left::after {
+            left: 98.2%;
+        }
+        .right::after {
+            left: -16px;
+        }
+        .right .timeline-content {
+            left: 40px;
+        }
+        .left .timeline-content {
+            right: 40px;
+        }
+        .timeline-content {
+            padding: 20px 30px;
+            background-color: white;
+            position: relative;
+            border-radius: 6px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .timeline-header {
+            position: relative;
+            background-color: #3b82f6;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+        .timeline-header h3 {
+            font-weight: 600;
+        }
+
+        @media screen and (max-width: 768px) {
+            .timeline-container::after {
+                left: 31px;
+            }
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            .timeline-item::after {
+                left: 15px;
+            }
+            .left::after, .right::after {
+                left: 15px;
+            }
+            .left, .right {
+                left: 0;
+            }
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-center items-center">
+            <div class="space-x-6">
+                <a href="#experience" class="nav-link text-gray-600">Our Experience</a>
+                <a href="#scope" class="nav-link text-gray-600">Project Scope</a>
+                <a href="#timeline" class="nav-link text-gray-600">Project Timeline</a>
+                <a href="#communication" class="nav-link text-gray-600">Communication Plan</a>
+                <a href="#team" class="nav-link text-gray-600">Our Team</a>
+                <a href="#commercials" class="nav-link text-gray-600">Commercials</a>
+                <a href="#contact" class="nav-link text-gray-600">Contact Us</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+
+        <section class="text-center mb-20">
+            <div class="text-2xl font-bold text-gray-800 mb-2">
+                <span class="text-blue-600">ProGrowth People Solutions</span>
+            </div>
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Post-Acquisition HR Integration</h1>
+            <p class="text-lg text-gray-600 mb-2">A Strategic Partnership Proposal for <span class="font-semibold text-blue-600">Tilaknagar Industries</span></p>
+            <p class="text-md text-gray-500">Project: Integration of Pernod Ricard India’s Imperial Blue Whisky Business</p>
+        </section>
+
+        <section id="about" class="mb-20 bg-white p-8 rounded-lg shadow-md">
+            <h2 class="text-3xl font-bold text-center mb-6">About ProGrowth People Solutions</h2>
+            <p class="text-center max-w-4xl mx-auto text-gray-600 leading-relaxed">
+                We are a boutique HR solutions and services firm that partners with organizations to empower them to achieve their growth objectives through relevant, proven, and right-sized people practices. We are not just consultants; we become an extension of your team, taking ownership of the HR agenda from strategy to execution.
+            </p>
+            <div class="mt-8 grid md:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+                <div class="bg-gray-50 p-6 rounded-lg shadow-sm flex flex-col items-center">
+                    <span class="text-4xl text-blue-600 mb-2">💡</span>
+                    <h3 class="font-bold text-lg mb-2">Expertise, Accessible to All</h3>
+                    <p class="text-sm text-gray-600">Top-tier HR expertise, typically reserved for large corporations, made accessible to organizations of all sizes.</p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-lg shadow-sm flex flex-col items-center">
+                    <span class="text-4xl text-blue-600 mb-2">🚀</span>
+                    <h3 class="font-bold text-lg mb-2">Strategy and Execution</h3>
+                    <p class="text-sm text-gray-600">We don't just advise; we roll up our sleeves to implement solutions and deliver measurable results.</p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-lg shadow-sm flex flex-col items-center">
+                    <span class="text-4xl text-blue-600 mb-2">🎯</span>
+                    <h3 class="font-bold text-lg mb-2">Tailored Solutions</h3>
+                    <p class="text-sm text-gray-600">Every business is unique. We craft personalized HR strategies to meet your specific goals and challenges.</p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-lg shadow-sm flex flex-col items-center">
+                    <span class="text-4xl text-blue-600 mb-2">📈</span>
+                    <h3 class="font-bold text-lg mb-2">Focus on Results</h3>
+                    <p class="text-sm text-gray-600">Our work is tied to tangible business outcomes that impact your top-line and bottom-line growth.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience" class="mb-20">
+            <h2 class="text-3xl font-bold text-center mb-10">Our Proven Experience in M&A Integration</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="case-study-card bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow cursor-pointer" data-modal="modal-snapdeal-freecharge">
+                    <span class="text-4xl text-blue-600 mb-4 block text-center">🚀</span>
+                    <h3 class="font-bold text-xl mb-2 text-blue-600">Snapdeal & Freecharge</h3>
+                    <p class="text-sm text-gray-500 mb-4">India | Large-Scale Integration</p>
+                    <p class="text-gray-600">Our Founder led the HR due diligence and integration for one of India's largest e-commerce acquisitions.</p>
+                    <p class="text-xs text-blue-500 mt-2">Hover to see details</p>
+                </div>
+                <div class="case-study-card bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow cursor-pointer" data-modal="modal-beroe-nnamu">
+                    <span class="text-4xl text-blue-600 mb-4 block text-center">🤝</span>
+                    <h3 class="font-bold text-xl mb-2 text-blue-600">Beroe Inc. & Nnamu</h3>
+                    <p class="text-sm text-gray-500 mb-4">Germany | HR Harmonization</p>
+                    <p class="text-gray-600">Led the complete HR integration, focusing on harmonizing policies and aligning compensation.</p>
+                    <p class="text-xs text-blue-500 mt-2">Hover to see details</p>
+                </div>
+                <div class="case-study-card bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow cursor-pointer" data-modal="modal-beroe-forestreet">
+                    <span class="text-4xl text-blue-600 mb-4 block text-center">🔄</span>
+                    <h3 class="font-bold text-xl mb-2 text-blue-600">Beroe Inc. & Forestreet</h3>
+                    <p class="text-sm text-gray-500 mb-4">UK | Employee Lifecycle Alignment</p>
+                    <p class="text-gray-600">Managed the integration with a focus on aligning the entire employee lifecycle to ensure a unified and seamless experience.</p>
+                    <p class="text-xs text-blue-500 mt-2">Hover to see details</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="scope" class="mb-20">
+            <h2 class="text-3xl font-bold text-center mb-10">Project Scope & Deliverables</h2>
+            <div class="w-full max-w-4xl mx-auto">
+                <div class="border-b">
+                    <div class="flex justify-center space-x-2">
+                        <button class="tab-button tab-active text-lg font-medium py-4 px-6 focus:outline-none" data-tab="pre-d-day">Pre D-Day</button>
+                        <button class="tab-button text-gray-500 text-lg font-medium py-4 px-6 focus:outline-none" data-tab="d-day">D-Day</button>
+                        <button class="tab-button text-gray-500 text-lg font-medium py-4 px-6 focus:outline-none" data-tab="post-d-day">Post D-Day</button>
+                    </div>
+                </div>
+                <div class="py-6">
+                    <div id="pre-d-day" class="tab-content">
+                        <p class="text-gray-600 mb-6 text-center">This confidential phase focuses on thorough due diligence and strategic readiness to ensure a smooth transition and a successful announcement day.</p>
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div class="flip-card h-64">
+                                <div class="flip-card-inner">
+                                    <div class="flip-card-front flex-col justify-center items-center p-6">
+                                        <span class="text-4xl text-blue-600 mb-2">🔎</span>
+                                        <h3 class="text-xl font-bold text-blue-600 mb-2">Due Diligence</h3>
+                                        <p class="text-gray-600">Hover to see details</p>
+                                    </div>
+                                    <div class="flip-card-back p-6 overflow-auto">
+                                        <h4 class="font-bold text-lg mb-2">Due Diligence</h4>
+                                        <ul class="list-disc list-inside space-y-1 text-sm">
+                                            <li>Collect org charts, headcount, and grade structures.</li>
+                                            <li>Review compensation, benefits, and retirement plans.</li>
+                                            <li>Identify key talent and roles critical for business continuity.</li>
+                                            <li>Assess attrition trends and employee engagement data.</li>
+                                            <li>Identify employee relations risks.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flip-card h-64">
+                                <div class="flip-card-inner">
+                                    <div class="flip-card-front flex-col justify-center items-center p-6">
+                                        <span class="text-4xl text-blue-600 mb-2">📜</span>
+                                        <h3 class="text-xl font-bold text-blue-600 mb-2">Policy & Compliance Review</h3>
+                                        <p class="text-gray-600">Hover to see details</p>
+                                    </div>
+                                    <div class="flip-card-back p-6 overflow-auto">
+                                        <h4 class="font-bold text-lg mb-2">Policy & Compliance Review</h4>
+                                        <ul class="list-disc list-inside space-y-1 text-sm">
+                                            <li>Collect all HR policies (leave, travel, grievance, etc.).</li>
+                                            <li>Map statutory compliance obligations (PF, ESIC, Gratuity).</li>
+                                            <li>Check for pending labor disputes or litigation.</li>
+                                            <li>Identify "red flag" gaps.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flip-card h-64">
+                                <div class="flip-card-inner">
+                                    <div class="flip-card-front flex-col justify-center items-center p-6">
+                                        <span class="text-4xl text-blue-600 mb-2">🔒</span>
+                                        <h3 class="text-xl font-bold text-blue-600 mb-2">Retention & Risk Management</h3>
+                                        <p class="text-gray-600">Hover to see details</p>
+                                    </div>
+                                    <div class="flip-card-back p-6 overflow-auto">
+                                        <h4 class="font-bold text-lg mb-2">Retention & Risk Management</h4>
+                                        <ul class="list-disc list-inside space-y-1 text-sm">
+                                            <li>Build a list of “must-retain” employees.</li>
+                                            <li>Draft retention bonus or career development options.</li>
+                                            <li>Prepare succession plans for any leaders likely to exit.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flip-card h-64">
+                                <div class="flip-card-inner">
+                                    <div class="flip-card-front flex-col justify-center items-center p-6">
+                                        <span class="text-4xl text-blue-600 mb-2">📣</span>
+                                        <h3 class="text-xl font-bold text-blue-600 mb-2">Communication Planning</h3>
+                                        <p class="text-gray-600">Hover to see details</p>
+                                    </div>
+                                    <div class="flip-card-back p-6 overflow-auto">
+                                        <h4 class="font-bold text-lg mb-2">Communication Planning</h4>
+                                        <ul class="list-disc list-inside space-y-1 text-sm">
+                                            <li>Draft announcement scripts for all levels.</li>
+                                            <li>Create “Day 1 HR FAQs” on key topics.</li>
+                                            <li>Prepare manager talking points to handle team queries.</li>
+                                            <li>Draft press release and media Q&A.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="d-day" class="tab-content hidden">
+                        <p class="text-gray-600 mb-6 text-center">This phase is dedicated to the effective, clear, and reassuring communication of the acquisition to all employees to manage anxiety and set a positive tone.</p>
+                        <div class="grid md:grid-cols-2 gap-8">
+                             <div class="flip-card h-64">
+                                <div class="flip-card-inner">
+                                    <div class="flip-card-front flex-col justify-center items-center p-6">
+                                        <span class="text-4xl text-blue-600 mb-2">🤝</span>
+                                        <h3 class="text-xl font-bold text-blue-600 mb-2">Leadership & Communication</h3>
+                                        <p class="text-gray-600">Hover to see details</p>
+                                    </div>
+                                    <div class="flip-card-back p-6 overflow-auto">
+                                        <h4 class="font-bold text-lg mb-2">Leadership & Communication</h4>
+                                        <ul class="list-disc list-inside space-y-1 text-sm">
+                                            <li>Facilitate joint CEO announcement.</li>
+                                            <li>Cascade communication to all levels.</li>
+                                            <li>Distribute FAQs and a "What Changes / What Doesn't" doc.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                             <div class="flip-card h-64">
+                                <div class="flip-card-inner">
+                                    <div class="flip-card-front flex-col justify-center items-center p-6">
+                                        <span class="text-4xl text-blue-600 mb-2">👨‍💼</span>
+                                        <h3 class="text-xl font-bold text-blue-600 mb-2">Employee Experience</h3>
+                                        <p class="text-gray-600">Hover to see details</p>
+                                    </div>
+                                    <div class="flip-card-back p-6 overflow-auto">
+                                        <h4 class="font-bold text-lg mb-2">Employee Experience</h4>
+                                        <ul class="list-disc list-inside space-y-1 text-sm">
+                                            <li>Launch HR helpline and a confidential escalation process.</li>
+                                            <li>Ensure managers conduct team huddles.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flip-card h-64">
+                                <div class="flip-card-inner">
+                                    <div class="flip-card-front flex-col justify-center items-center p-6">
+                                        <span class="text-4xl text-blue-600 mb-2">✅</span>
+                                        <h3 class="text-xl font-bold text-blue-600 mb-2">Immediate HR Actions</h3>
+                                        <p class="text-gray-600">Hover to see details</p>
+                                    </div>
+                                    <div class="flip-card-back p-6 overflow-auto">
+                                        <h4 class="font-bold text-lg mb-2">Immediate HR Actions</h4>
+                                        <ul class="list-disc list-inside space-y-1 text-sm">
+                                            <li>Confirm continuity of payroll, benefits, and reporting lines.</li>
+                                            <li>Launch an anonymous pulse survey to capture sentiment.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="post-d-day" class="tab-content hidden">
+                        <p class="text-gray-600 mb-6 text-center">This phase is dedicated to the execution of the integration roadmap, ensuring long-term alignment of policies, culture, and legal frameworks for sustained success.</p>
+                         <div class="grid md:grid-cols-2 gap-8">
+                            <div class="flip-card h-64">
+                                <div class="flip-card-inner">
+                                    <div class="flip-card-front flex-col justify-center items-center p-6">
+                                        <span class="text-4xl text-blue-600 mb-2">🗺️</span>
+                                        <h3 class="text-xl font-bold text-blue-600 mb-2">Phase 1: Diagnostic & Alignment</h3>
+                                        <p class="text-gray-600">Hover to see details</p>
+                                    </div>
+                                    <div class="flip-card-back p-6 overflow-auto">
+                                        <h4 class="font-bold text-lg mb-2">Phase 1: Diagnostic & Alignment</h4>
+                                        <ul class="list-disc list-inside space-y-1 text-sm">
+                                            <li>Detailed mapping of all HR policies.</li>
+                                            <li>Identify integration gaps and build a harmonization roadmap.</li>
+                                            <li>Communicate timelines for key decisions to employees.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flip-card h-64">
+                                <div class="flip-card-inner">
+                                    <div class="flip-card-front flex-col justify-center items-center p-6">
+                                        <span class="text-4xl text-blue-600 mb-2">🤝</span>
+                                        <h3 class="text-xl font-bold text-blue-600 mb-2">Phase 2: Culture Integration</h3>
+                                        <p class="text-gray-600">Hover to see details</p>
+                                    </div>
+                                    <div class="flip-card-back p-6 overflow-auto">
+                                        <h4 class="font-bold text-lg mb-2">Phase 2: Culture Integration</h4>
+                                        <ul class="list-disc list-inside space-y-1 text-sm">
+                                            <li>Conduct cultural diagnostic (surveys, focus groups).</li>
+                                            <li>Facilitate leadership workshops to define a "One Culture."</li>
+                                            <li>Roll out a cultural roadmap with milestones.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                             <div class="flip-card h-64">
+                                <div class="flip-card-inner">
+                                    <div class="flip-card-front flex-col justify-center items-center p-6">
+                                        <span class="text-4xl text-blue-600 mb-2">⚖️</span>
+                                        <h3 class="text-xl font-bold text-blue-600 mb-2">Phase 3: Legal & Retention</h3>
+                                        <p class="text-gray-600">Hover to see details</p>
+                                    </div>
+                                    <div class="flip-card-back p-6 overflow-auto">
+                                        <h4 class="font-bold text-lg mb-2">Phase 3: Legal & Retention</h4>
+                                        <ul class="list-disc list-inside space-y-1 text-sm">
+                                            <li>Review and align employment contracts.</li>
+                                            <li>Address discrepancies in probation, notice periods, benefits.</li>
+                                            <li>Engage critical talent with tailored retention offers.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                             <div class="flip-card h-64">
+                                <div class="flip-card-inner">
+                                    <div class="flip-card-front flex-col justify-center items-center p-6">
+                                        <span class="text-4xl text-blue-600 mb-2">📚</span>
+                                        <h3 class="text-xl font-bold text-blue-600 mb-2">Phase 4: Stabilization</h3>
+                                        <p class="text-gray-600">Hover to see details</p>
+                                    </div>
+                                    <div class="flip-card-back p-6 overflow-auto">
+                                        <h4 class="font-bold text-lg mb-2">Phase 4: Stabilization</h4>
+                                        <ul class="list-disc list-inside space-y-1 text-sm">
+                                            <li>Publish a unified Employee Handbook.</li>
+                                            <li>Train managers on new policies.</li>
+                                            <li>Conduct a "post-integration" sentiment survey.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                         </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="timeline" class="mb-20">
+            <h2 class="text-3xl font-bold text-center mb-12">Project Plan & Timelines</h2>
+            <p class="text-center max-w-4xl mx-auto text-gray-600 leading-relaxed mb-8">A clear, phased timeline to guide the HR integration process from initial preparation to final stabilization.</p>
+            <div class="timeline-container relative">
+                <div class="timeline-item left">
+                    <div class="timeline-header bg-blue-600 text-white p-4 rounded-md"><h3>Pre-D-Day (Confidential Prep)</h3></div>
+                    <div class="timeline-content">
+                        <ul class="list-disc list-inside space-y-2 text-sm">
+                            <li><strong>D-8 to D-6 Weeks:</strong> Due diligence, policy/legal review, retention plan.</li>
+                            <li><strong>D-6 to D-2 Weeks:</strong> Build harmonization roadmap, prepare Manager Playbook.</li>
+                            <li><strong>D-1 Week:</strong> Finalize Day 1 logistics, dry-run announcement sequence.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="timeline-header bg-orange-500 text-white p-4 rounded-md"><h3>D-Day (Day 0: Announcement)</h3></div>
+                    <div class="timeline-content">
+                        <ul class="list-disc list-inside space-y-2 text-sm">
+                            <li><strong>Morning:</strong> Official acquisition announcement, helpline live.</li>
+                            <li><strong>Immediately After:</strong> CEO town hall, email, FAQs, team huddles.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="timeline-item left">
+                    <div class="timeline-header bg-green-600 text-white p-4 rounded-md"><h3>Post-D-Day (Execution & Stabilization)</h3></div>
+                    <div class="timeline-content">
+                        <ul class="list-disc list-inside space-y-2 text-sm">
+                            <li><strong>D+1 Week to D+1 Month:</strong> Start HR diagnostic, gap analysis.</li>
+                            <li><strong>D+1 to D+2 Months:</strong> Announce "Quick Wins," begin cultural diagnostic.</li>
+                            <li><strong>D+2 to D+4 Months:</strong> Cultural integration workshops, mid-point review.</li>
+                            <li><strong>D+4 to D+6 Months:</strong> Contract harmonization, retention rollout.</li>
+                            <li><strong>D+6 Months Onwards:</strong> Publish unified Employee Handbook, manager training, stabilization review.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="communication" class="mb-20">
+            <h2 class="text-3xl font-bold text-center mb-10">Strategic Communication Plan</h2>
+            <p class="text-center max-w-4xl mx-auto text-gray-600 leading-relaxed mb-8">Our phased communication plan is designed to manage employee anxiety and build a sense of unity across the combined organization.</p>
+            <div class="grid md:grid-cols-3 gap-8 text-center">
+                <div class="bg-white p-6 rounded-lg shadow-md flex flex-col items-center">
+                    <span class="text-4xl text-blue-600 mb-2">📝</span>
+                    <h3 class="font-bold text-xl mb-2">Pre-D-Day</h3>
+                    <p class="text-sm text-gray-600">Confidential prep, drafting messaging, building retention plans.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md flex flex-col items-center">
+                    <span class="text-4xl text-blue-600 mb-2">🔔</span>
+                    <h3 class="font-bold text-xl mb-2">D-Day</h3>
+                    <p class="text-sm text-gray-600">Joint announcement, manager huddles, and HR helpline launch.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md flex flex-col items-center">
+                    <span class="text-4xl text-blue-600 mb-2">💬</span>
+                    <h3 class="font-bold text-xl mb-2">Post-D-Day</h3>
+                    <p class="text-sm text-gray-600">Ongoing updates, quick wins, and cultural integration workshops.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="team" class="mb-20 bg-white p-8 rounded-lg shadow-md">
+            <h2 class="text-3xl font-bold text-center mb-10">Our Dedicated Project Team</h2>
+            <div class="flex flex-col md:flex-row items-center justify-center gap-10">
+                <div class="text-center">
+                    <div class="w-32 h-32 rounded-full bg-blue-100 mx-auto mb-4 flex items-center justify-center text-4xl text-blue-600">👨‍💼</div>
+                    <h3 class="font-bold text-xl">Saurabh Nigam</h3>
+                    <p class="text-gray-500">Project Lead | Founder & CEO</p>
+                    <p class="max-w-xs mx-auto text-sm mt-2 text-gray-600">Nearly two decades of HR experience, including leading multiple large-scale acquisitions and integrations.</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-32 h-32 rounded-full bg-gray-100 mx-auto mb-4 flex items-center justify-center text-4xl text-gray-600">🤝</div>
+                    <h3 class="font-bold text-xl">Dedicated People Partner</h3>
+                    <p class="text-gray-500">Project Support</p>
+                     <p class="max-w-xs mx-auto text-sm mt-2 text-gray-600">An experienced People Partner from our team will provide dedicated hands-on support for this assignment.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="commercials" class="mb-20 text-center">
+             <h2 class="text-3xl font-bold text-center mb-10">Engagement & Commercials</h2>
+             <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-md text-left">
+                    <h3 class="font-bold text-xl mb-4 text-blue-600">Project Details</h3>
+                    <ul class="space-y-3 text-gray-700">
+                        <li><strong>Start Date:</strong> 6th October 2025 (or as mutually agreed)</li>
+                        <li><strong>Contract Duration:</strong> 6 months</li>
+                        <li><strong>Review Cycle:</strong> A comprehensive review at the end of 3 months.</li>
+                    </ul>
+                </div>
+                 <div class="bg-white p-6 rounded-lg shadow-md text-left">
+                    <h3 class="font-bold text-xl mb-4 text-blue-600">Commercial Terms</h3>
+                    <ul class="space-y-3 text-gray-700">
+                        <li><strong>Monthly Retainer:</strong> INR 5.5 Lakhs (exclusive of GST)</li>
+                        <li><strong>Payment Terms:</strong> Invoice raised on the last working day of the month, payable within 15 days.</li>
+                        <li><strong>Travel & Stay:</strong> To be reimbursed as per actuals.</li>
+                    </ul>
+                </div>
+             </div>
+        </section>
+
+        <section id="contact" class="bg-blue-600 text-white text-center py-12 rounded-lg">
+            <h2 class="text-3xl font-bold mb-4">Let's Partner for Your Growth</h2>
+            <p class="text-blue-100 mb-6 max-w-2xl mx-auto">We are happy to provide references who can speak to our past integration work.</p>
+             <div class="max-w-2xl mx-auto bg-white p-6 rounded-lg shadow-md text-gray-800">
+                <h3 class="font-bold text-xl mb-2">Saurabh Nigam</h3>
+                <p>Founder & CEO, ProGrowth People Solutions</p>
+                <div class="flex justify-center items-center space-x-4 mt-4 text-sm">
+                    <a href="mailto:saurabh@progrowthpeople.com" class="hover:underline flex items-center">
+                        <span class="mr-2">✉️</span> saurabh@progrowthpeople.com
+                    </a>
+                    <a href="tel:+919643922095" class="hover:underline flex items-center">
+                        <span class="mr-2">📞</span> +919643922095
+                    </a>
+                </div>
+             </div>
+        </section>
+
+    </main>
+    
+    <div id="modal-beroe-nnamu" class="modal-overlay fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 hidden opacity-0">
+        <div class="modal-content bg-white rounded-lg p-8 max-w-2xl w-full">
+            <h2 class="text-2xl font-bold mb-4">Beroe Inc. & Nnamu (Germany)</h2>
+            <p class="text-gray-600 mb-4">We led the complete HR integration, focusing on creating a seamless transition for the Nnamu team into the larger Beroe organization. Our key deliverables included:</p>
+            <ul class="list-disc list-inside space-y-2 text-gray-700">
+                <li>Policy Harmonization: Mapped and aligned all key HR policies and practices.</li>
+                <li>Compensation Alignment: Developed a unified compensation and benefits structure.</li>
+                <li>Cultural Roadmap: Created a clear roadmap for cultural integration to foster a sense of shared identity and purpose.</li>
+            </ul>
+            <button class="modal-close mt-6 bg-blue-600 text-white font-bold py-2 px-6 rounded-full hover:bg-blue-700">Close</button>
+        </div>
+    </div>
+
+    <div id="modal-beroe-forestreet" class="modal-overlay fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 hidden opacity-0">
+        <div class="modal-content bg-white rounded-lg p-8 max-w-2xl w-full">
+            <h2 class="text-2xl font-bold mb-4">Beroe Inc. & Forestreet (UK)</h2>
+            <p class="text-gray-600 mb-4">We managed the HR integration with a specific focus on aligning all aspects of the employee lifecycle. The goal was to ensure a unified and consistent employee experience across the combined entity.</p>
+             <ul class="list-disc list-inside space-y-2 text-gray-700">
+                <li>Onboarding: Designed a new onboarding process for all employees.</li>
+                <li>Performance Management: Aligned performance management systems and cycles.</li>
+                <li>Benefits Integration: Ensured seamless integration of benefits and perks.</li>
+            </ul>
+            <button class="modal-close mt-6 bg-blue-600 text-white font-bold py-2 px-6 rounded-full hover:bg-blue-700">Close</button>
+        </div>
+    </div>
+
+    <div id="modal-snapdeal-freecharge" class="modal-overlay fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 hidden opacity-0">
+        <div class="modal-content bg-white rounded-lg p-8 max-w-2xl w-full">
+            <h2 class="text-2xl font-bold mb-4">Snapdeal & Freecharge (2015)</h2>
+            <p class="text-gray-600 mb-4">Our Founder and CEO, Saurabh Nigam, led the HR due diligence and integration for Snapdeal’s acquisition of Freecharge. The outcomes were significant:</p>
+            <ul class="list-disc list-inside space-y-2 text-gray-700">
+                <li>Successfully transitioned and integrated a 300-member Freecharge team into Snapdeal with 0 attrition over a period of 12 months post-acquisition.</li>
+                <li>Identified a set of 25 critical employees who needed to be retained.</li>
+                <li>Created a custom cash-plus-equity-based retention plan that successfully ensured all 25 individuals were retained over a period of three years.</li>
+            </ul>
+            <button class="modal-close mt-6 bg-blue-600 text-white font-bold py-2 px-6 rounded-full hover:bg-blue-700">Close</button>
+        </div>
+    </div>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabs = document.querySelectorAll('.tab-button');
+            const contents = document.querySelectorAll('.tab-content');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    tabs.forEach(item => {
+                        item.classList.remove('tab-active');
+                        item.classList.add('text-gray-500');
+                    });
+                    tab.classList.add('tab-active');
+                    tab.classList.remove('text-gray-500');
+
+                    const target = document.getElementById(tab.dataset.tab);
+                    contents.forEach(content => {
+                        content.classList.add('hidden');
+                    });
+                    target.classList.remove('hidden');
+                });
+            });
+
+            const modalTriggers = document.querySelectorAll('.case-study-card');
+            const modals = document.querySelectorAll('.modal-overlay');
+            const modalCloses = document.querySelectorAll('.modal-close');
+
+            modalTriggers.forEach(trigger => {
+                trigger.addEventListener('click', () => {
+                    const modal = document.getElementById(trigger.dataset.modal);
+                    modal.classList.remove('hidden');
+                    setTimeout(() => modal.classList.remove('opacity-0'), 10);
+                });
+            });
+
+            const closeModal = (modal) => {
+                modal.classList.add('opacity-0');
+                setTimeout(() => modal.classList.add('hidden'), 300);
+            };
+
+            modalCloses.forEach(button => {
+                button.addEventListener('click', () => {
+                    closeModal(button.closest('.modal-overlay'));
+                });
+            });
+
+            modals.forEach(modal => {
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) {
+                        closeModal(modal);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+
